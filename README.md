@@ -47,7 +47,7 @@ It is developed as part of the **Scripting and Syntax 361 (SSX361)** course proj
 
 ---
 
-##👥 Team Roles
+## 👥 Team Roles
 
 Member A: Main Window (Tkinter base GUI)
 
@@ -59,10 +59,10 @@ Member D: Database setup & queries
 
 Member E: Error handling, validation & enhancements
 
--------
+--- 
 
-##📌 Milestones
-Milestone 1: Core System Development
+## 📌 Milestones
+**Milestone 1: Core System Development**
 
 Main application window
 
@@ -70,7 +70,7 @@ CRUD forms for books and members
 
 Python functions in separate modules
 
-Milestone 2: Database Integration & Enhancements
+**Milestone 2: Database Integration & Enhancements**
 
 SQLite database & tables
 
@@ -80,9 +80,9 @@ Error handling & validation
 
 Optional search, sort, and filter features
 
--------
+--- 
 
-##🙌 Acknowledgements
+## 🙌 Acknowledgements
 
 Python Tkinter Documentation
 
