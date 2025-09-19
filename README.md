@@ -49,15 +49,15 @@ It is developed as part of the **Scripting and Syntax 361 (SSX361)** course proj
 
 ## 👥 Team Roles
 
-Member A: Main Window (Tkinter base GUI)
+Kau : Main Window (Tkinter base GUI)
 
-Member B: Book Management CRUD
+Thabo : Book Management CRUD
 
-Member C: Member Management CRUD
+Thato : Member Management CRUD
 
-Member D: Database setup & queries
+Musa : Database setup & queries
 
-Member E: Error handling, validation & enhancements
+Masego : Error handling, validation & enhancements
 
 --- 
 
