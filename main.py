@@ -1,31 +1,110 @@
 #Main Application Window
 import tkinter as tk
+from tkinter import ttk, messagebox
+from Books_window import BooksWindow
+from Members_window import MembersWindow
+from Database import Database
 
-def show_view(view_name):
-    for widget in content.winfo_children():
-        widget.destroy()
-    if view_name == "Books":
-        tk.Label(content, text="Books Management View", font=("Segoe UI", 16, "bold")).pack(pady=20)
-    elif view_name == "Members":
-        tk.Label(content, text="Members Management View", font=("Segoe UI", 16, "bold")).pack(pady=20)
-    else:
-        tk.Label(content, text="Welcome!", font=("Segoe UI", 16, "bold")).pack(pady=20)
 
-app = tk.Tk()
-app.title("Library Management System")
-app.geometry("700x400")
+class LibraryManagementSystem:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Library Book and Member Management System")
+        self.root.geometry("600x400")
+        self.root.configure(bg="#f0f0f0")
 
-# Sidebar
-sidebar = tk.Frame(app, width=180, bg="#e0e0e0")
-sidebar.pack(side="left", fill="y")
-tk.Label(sidebar, text="Navigation", font=("Segoe UI", 12, "bold"), bg="#e0e0e0").pack(pady=10)
-tk.Button(sidebar, text="Books Management", command=lambda: show_view("Books")).pack(fill="x", padx=10, pady=5)
-tk.Button(sidebar, text="Members Management", command=lambda: show_view("Members")).pack(fill="x", padx=10, pady=5)
+        # This initializes the database
+        self.db = Database()
 
-# Content area
-content = tk.Frame(app, bg="#f7f7fb")
-content.pack(side="left", fill="both", expand=True)
+        #This creates the main interface
+        self.create_widgets()
 
-show_view("Home")
+    def create_widgets(self):
+        # Title Label
+        title_label = tk.Label(
+            self.root,
+            text="Library Management System",
+            font=("Arial", 24, "bold"),
+            bg="#f0f0f0",
+            fg="#333"
+        )
+        title_label.pack(pady=30)
 
-app.mainloop()
+        # Subtitle
+        subtitle_label = tk.Label(
+            self.root,
+            text="Manage your library's books and members efficiently",
+            font=("Arial", 12),
+            bg="#f0f0f0",
+            fg="#666"
+        )
+        subtitle_label.pack(pady=10)
+
+        # Button Frame
+        button_frame = tk.Frame(self.root, bg="#f0f0f0")
+        button_frame.pack(pady=50)
+
+        # Books Management Button
+        books_btn = tk.Button(
+            button_frame,
+            text="📚 Manage Books",
+            font=("Arial", 14, "bold"),
+            bg="#4CAF50",
+            fg="white",
+            width=20,
+            height=2,
+            cursor="hand2",
+            command=self.open_books_window
+        )
+        books_btn.grid(row=0, column=0, padx=20, pady=10)
+
+        # Members Management Button
+        members_btn = tk.Button(
+            button_frame,
+            text="👥 Manage Members",
+            font=("Arial", 14, "bold"),
+            bg="#2196F3",
+            fg="white",
+            width=20,
+            height=2,
+            cursor="hand2",
+            command=self.open_members_window
+        )
+        members_btn.grid(row=1, column=0, padx=20, pady=10)
+
+        # Exit Button
+        exit_btn = tk.Button(
+            button_frame,
+            text="❌ Exit",
+            font=("Arial", 12),
+            bg="#f44336",
+            fg="white",
+            width=20,
+            cursor="hand2",
+            command=self.root.quit
+        )
+        exit_btn.grid(row=2, column=0, padx=20, pady=10)
+
+        # Footer
+        footer_label = tk.Label(
+            self.root,
+            text="SSX361 Project - LBMMS",
+            font=("Arial", 9),
+            bg="#f0f0f0",
+            fg="#999"
+        )
+        footer_label.pack(side=tk.BOTTOM, pady=10)
+
+    def open_books_window(self):
+        books_win = tk.Toplevel(self.root)
+        BooksWindow(books_win, self.db)
+
+    def open_members_window(self):
+        members_win = tk.Toplevel(self.root)
+        MembersWindow(members_win, self.db)
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = LibraryManagementSystem(root)
+    root.mainloop()
